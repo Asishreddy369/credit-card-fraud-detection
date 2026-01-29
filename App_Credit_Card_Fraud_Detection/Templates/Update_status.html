@@ -1,0 +1,86 @@
+{% extends 'base.html'%}
+{% block content%}
+
+
+
+
+{% if messages %}
+        {% for message in messages %}
+         {% if message.tags %}  <script>alert("{{ message }}")</script> {% endif %}
+
+        {% endfor %}
+
+    {% endif %}
+<div style="background: url('/media/bg2.jpg');background-repeat:no-repeat;background-size: cover;height:700px;">
+    <br>
+    <br>
+    
+
+
+
+    <div class="container" style="width:50%;background-color:crimson;"><br><br>
+        <h3 style="color:white;text-align: center;"><u>Update Fraud Status</u></h3>
+        <br>
+        {% for i in Data %}
+      <form action="/Flag_update/" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="row">
+            <div class="col-md-12">
+            <input type="text" name="User_ID" value="{{i.id}}" class="form-control" hidden>
+        </div>
+    </div>
+        <br>
+        <div class="row">
+            <div class="col-md-6">
+                <label for="inputEmail4" style="color:white;">Name:</label>
+                <input type="text" class="form-control" id="inputEmail4" onpaste="return false;" value="{{i.Name}}" ondrop="return false;" placeholder="Full name" name="fullname">
+            </div>
+
+             <div class="col-md-6">
+                <label for="inputPassword4" style="color:white;">Phone Number:</label>
+                <input type="number" class="form-control" id="date" placeholder="Phone number" value="{{i.phonenumber}}" onpaste="return false;" ondrop="return false;" name="Phone_number">
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-md-6">
+                <label for="inputPassword4" style="color:white;">Country:</label>
+                <input type="text" class="form-control" id="Country" onpaste="return false;" value="{{i.country}}" ondrop="return false;" placeholder="Country" name="Country">
+            </div>
+             <div class="col-md-6">
+                <label for="inputEmail4" style="color:white;">Email Address:</label>
+
+
+
+                <input type="email" class="form-control" id="Email Address" placeholder="Email Address" value="{{i.email_address}}" onpaste="return false;" ondrop="return false;" name="Email_Address">
+            </div>
+        </div>
+        <br>
+        <div class="row">
+            <div class="col-md-6">
+                <label for="inputEmail4" style="color:white;">Amount:</label>
+                <input type="number" class="form-control" id="Amount" value="{{i.Amount}}" onpaste="return false;" ondrop="return false;" placeholder="Amount" name="Amount">
+            </div>
+            <div class="col-md-6">
+                <label for="inputEmail4" style="color:white;">Change Status:</label>
+                <select class="form-control" name="Flagged_Status">
+                    <option value="{{i.Flagged_Status}}">{{i.Flagged_Status}}</option>
+                    <option value="Flagged">Flagged</option>
+                    <option value="Not Flagged">Not Flagged</option>
+                </select>
+            </div>
+        </div>
+        <br>
+       <center> <button type="submit" class="btn btn-primary">Update</button></center>
+       <br>
+       <br>
+    </form>
+           
+    </div>
+</div>
+
+   {% endfor%} 
+
+    
+     {% endblock%}
